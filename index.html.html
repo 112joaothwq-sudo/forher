@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma surpresa...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: radial-gradient(circle, #1a001f, #000);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 15px;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  max-width: 350px;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.4em;
+  color: #ff4da6;
+  margin: 10px 0;
+}
+
+.misterio {
+  font-size: 1em;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: aparecer 2s forwards;
+}
+
+.misterio:nth-child(1){ animation-delay: 1s; }
+.misterio:nth-child(2){ animation-delay: 3s; }
+.misterio:nth-child(3){ animation-delay: 5s; }
+.misterio:nth-child(4){ animation-delay: 7s; }
+
+@keyframes aparecer {
+  to { opacity: 1; }
+}
+
+.pergunta {
+  margin-top: 20px;
+  font-size: 1.3em;
+  opacity: 0;
+  animation: aparecer 2s forwards;
+  animation-delay: 9s;
+}
+
+.buttons {
+  margin-top: 20px;
+  opacity: 0;
+  animation: aparecer 2s forwards;
+  animation-delay: 10s;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+button {
+  padding: 14px 22px;
+  border-radius: 40px;
+  border: none;
+  font-size: 1.1em;
+  cursor: pointer;
+  flex: 1;
+  max-width: 140px;
+}
+
+#sim {
+  background: #ff4da6;
+  color: white;
+}
+
+#sim:active {
+  transform: scale(1.1);
+}
+
+#nao {
+  background: #444;
+  color: white;
+  position: relative;
+}
+
+.coracao {
+  position: absolute;
+  font-size: 18px;
+  animation: subir linear infinite;
+}
+
+@keyframes subir {
+  from { transform: translateY(100vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+  <p class="misterio">Eu precisava te dizer algo...</p>
+  <p class="misterio">Mas não sabia como começar...</p>
+  <p class="misterio">Então fiz isso aqui só pra você...</p>
+
+  <h1 class="misterio">Oi, Cotoca ❤️</h1>
+
+  <div class="pergunta">
+    Quer namorar comigo? 💖
+  </div>
+
+  <div class="buttons">
+    <button id="sim">SIM 😳</button>
+    <button id="nao">Não 😅</button>
+  </div>
+
+</div>
+
+<audio id="musica" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b8b83.mp3?filename=romantic-background-112191.mp3">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+const sim = document.getElementById("sim");
+const nao = document.getElementById("nao");
+const musica = document.getElementById("musica");
+
+// música ao primeiro toque
+document.body.addEventListener("touchstart", () => {
+  musica.play().catch(()=>{});
+}, { once: true });
+
+// botão NÃO fugindo dentro da tela (mobile safe)
+nao.addEventListener("touchstart", () => {
+  const largura = window.innerWidth - 100;
+  const altura = window.innerHeight - 60;
+
+  const x = Math.random() * largura;
+  const y = Math.random() * altura;
+
+  nao.style.position = "fixed";
+  nao.style.left = x + "px";
+  nao.style.top = y + "px";
+});
+
+// botão SIM
+sim.addEventListener("click", () => {
+  musica.play();
+
+  let end = Date.now() + 2000;
+
+  (function frame() {
+    confetti({
+      particleCount: 6,
+      spread: 100,
+      origin: { x: Math.random(), y: Math.random() - 0.2 }
+    });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  })();
+
+  document.getElementById("container").innerHTML = `
+    <h1 style="font-size:2.5em;"> Serio meu deus nem eu acreditei!!! 🎉💖</h1>
+    <p style="font-size:1.3em;">
+      AGORA É OFICIAL 😭❤️
+    </p>
+    <p>
+      Você me fez a pessoa mais feliz do mundo!!!
+    </p>
+  `;
+});
+
+// corações
+function coracao(){
+  const el = document.createElement("div");
+  el.className = "coracao";
+  el.innerHTML = ["❤️","💖","💘"][Math.floor(Math.random()*3)];
+  el.style.left = Math.random()*100+"vw";
+  el.style.animationDuration = (Math.random()*3+3)+"s";
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+}
+
+setInterval(coracao, 300);
+</script>
+
+</body>
+</html>
